@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Health Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    /* ========== GLOBAL STYLES ========== */
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f4f9f4;
+      color: #333;
+    }
+
+    header {
+      background: #4CAF50;
+      color: #fff;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 24px;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 16px;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    /* ========== DASHBOARD CARDS ========== */
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card h3 {
+      margin-top: 0;
+      font-size: 20px;
+      color: #4CAF50;
+    }
+
+    .card p {
+      font-size: 28px;
+      margin: 10px 0;
+      font-weight: bold;
+    }
+
+    /* ========== PROGRESS BARS ========== */
+    .progress-container {
+      background: #ddd;
+      border-radius: 20px;
+      overflow: hidden;
+      height: 15px;
+      margin-top: 10px;
+    }
+
+    .progress {
+      background: #4CAF50;
+      height: 100%;
+      width: 0;
+      border-radius: 20px;
+      transition: width 1s ease;
+    }
+
+    /* ========== CHART SECTION ========== */
+    .chart-section {
+      margin-top: 40px;
+      background: #fff;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    canvas {
+      max-width: 100%;
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 20px;
+      }
+      nav a {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======== HEADER ======== -->
+  <header>
+    <h1>Health Dashboard</h1>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Reports</a>
+      <a href="#">Settings</a>
+    </nav>
+  </header>
+
+  <div class="container">
+
+    <!-- ======== DASHBOARD CARDS ======== -->
+    <div class="dashboard">
+      <div class="card">
+        <h3>Heart Rate</h3>
+        <p id="heartRate">72 bpm</p>
+        <div class="progress-container">
+          <div class="progress" id="heartProgress"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Steps Today</h3>
+        <p id="steps">8,450</p>
+        <div class="progress-container">
+          <div class="progress" id="stepsProgress"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Sleep</h3>
+        <p id="sleep">7 hrs</p>
+        <div class="progress-container">
+          <div class="progress" id="sleepProgress"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Calories Burned</h3>
+        <p id="calories">560 kcal</p>
+        <div class="progress-container">
+          <div class="progress" id="caloriesProgress"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======== CHART SECTION ======== -->
+    <div class="chart-section">
+      <h2>Weekly Activity</h2>
+      <canvas id="activityChart"></canvas>
+    </div>
+  </div>
+
+  <!-- ======== JAVASCRIPT ======== -->
+  <script>
+    // Animate progress bars
+    window.addEventListener("load", () => {
+      document.getElementById("heartProgress").style.width = "70%";
+      document.getElementById("stepsProgress").style.width = "84%";
+      document.getElementById("sleepProgress").style.width = "75%";
+      document.getElementById("caloriesProgress").style.width = "56%";
+    });
+
+    // Simulate live heart rate changes
+    setInterval(() => {
+      const heartRate = Math.floor(65 + Math.random() * 20);
+      document.getElementById("heartRate").innerText = `${heartRate} bpm`;
+      document.getElementById("heartProgress").style.width = `${heartRate}%`;
+    }, 3000);
+
+    // Create Chart.js graph
+    const ctx = document.getElementById('activityChart').getContext('2d');
+    const activityChart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+        datasets: [{
+          label: 'Steps per day',
+          data: [7200, 8500, 9000, 10000, 11000, 7500, 8200],
+          borderColor: '#4CAF50',
+          backgroundColor: 'rgba(76, 175, 80, 0.2)',
+          borderWidth: 2,
+          fill: true,
+          tension: 0.3
+        }]
+      },
+      options: {
+        responsive: true,
+        scales: {
+          y: {
+            beginAtZero: true
+          }
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>
